@@ -1,8 +1,8 @@
 <p align="center"><picture><source media="(max-width: 600px)" srcset="docs/banner-phone.png"><img src="docs/banner.png" width="100%" alt="ESTATE MEMORY. Did we settle on a printer? In a wall of drawers one has come out, and the card standing in it says: NO. March 3. The name on the drawer is the file it came from, decisions.md. Two more questions wait on keys: Spare key, and Backups."></picture></p>
 
-**One memory for all my AI tools. It names the file it read.**
+**One memory for my AI tools. It names the file it read.**
 
-Every new chat forgot what we decided. So I built one place all my AI tools can ask. They get the passage with the file it came from. I set what goes in, what never does, and who can't change it. AI agents wrote the code. This is a copy you can run, with made-up notes in it.
+Every new chat forgot what we decided. So I built one place my AI tools can ask. They get the passage with the file it came from. I set what goes in, what never does, and who can't change it. AI agents wrote the code. This is a copy you can run, with made-up notes in it.
 
 [Try it in a minute](#try-it-in-a-minute) · [Setup guide](SETUP.md) · [All my builds](https://swaglordprime.github.io)
 
