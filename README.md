@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/banner-phone.png"><img src="docs/banner.png" width="100%" alt="ESTATE MEMORY. Did we settle on a printer? In a wall of drawers one has come out, and the card standing in it says: NO. March 3. The name on the drawer is the file it came from, decisions.md. Two more questions wait on keys: Spare key, and Backups."></picture></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/banner-phone.png"><img src="docs/banner.png" width="100%" alt="ESTATE MEMORY. Do we need a printer? In a wall of drawers one has come out, and the card standing in it says: NO. March 3. The name on the drawer is the file it came from, decisions.md. Two more questions wait on keys: Spare key, and Backups."></picture></p>
 
 **One memory for my AI tools. It names the file it read.**
 
