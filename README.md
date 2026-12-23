@@ -1,17 +1,26 @@
-<h1><img src="docs/banner.png" width="100%" alt="Estate Memory. It always names its source. A round green television shows a magnifying glass over one lit note. A big black cat lies on the name."></h1>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/banner-phone.png"><img src="docs/banner.png" width="100%" alt="ESTATE MEMORY. A demo with three questions: How long is a backup kept? Who owns the catalog? When is the catalog checked? For the first one, a drawer lights up in a wall of drawers, and its note reads: The workshop keeps a backup for fourteen days before rotation. Under it is the file, runbooks/backups.md."></picture></p>
 
-**One searchable memory for my AI tools.** It searches a folder of Markdown notes by meaning and by keyword, and names the source file every time.
+**One searchable memory for my AI tools.**
 
-Every new chat used to start cold, so settled questions got argued again. I set what goes in, what never does, and who can't write. AI agents wrote the code. This is a portable copy of it, with a made-up set of notes to try.
+Every new chat started cold, so settled questions got argued again. Now any AI tool can ask my notes, and it gets the passage with the file it came from. I set what goes in, what never does, and who can't write. AI agents wrote the code. This is a copy you can run, with made-up notes in it.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/how-it-works-dark.svg">
-  <img src="docs/how-it-works-light.svg" width="100%" alt="Your notes are cut into passages that keep their headings, turned into numbers by an open model, stored in Postgres, and served through an MCP server to any AI tool, which gets an answer with its source file. Three rules: some folders never go in, readers can't write, and one run can only delete so much.">
-</picture>
+[Try it in a minute](#try-it-in-a-minute) · [Setup guide](SETUP.md) · [All my builds](https://swaglordprime.github.io)
 
-*The words in red are my rules.*
+<a href="#try-it-in-a-minute"><picture><source media="(max-width: 600px)" srcset="docs/proof-phone.png"><img src="docs/proof.png" width="100%" alt="Estate Memory 42 of 42"></picture></a>
 
-[Setup guide](SETUP.md) · [My other builds](https://swaglordprime.github.io)
+42 tests, and none needs a database. All pass, re-run December 22, 2026. What they can't show: this copy has [never run with a real model](#what-hasnt-been-tested).
+
+## How it works
+
+<picture><source media="(max-width: 600px)" srcset="docs/how-it-works-phone.png"><img src="docs/how-it-works.png" width="100%" alt="How it works. Notes: Plain Markdown files. Some folders never go in. Passages: Short. Each keeps its headings. Numbers: Made by an open model. Postgres: Finds by meaning and by word. One run can only delete so much. AI tool: Gets it with its file. Readers can't write. The three rules in red are mine: some folders never go in, one run can only delete so much, readers can't write."></picture>
+
+The words in red are my rules.
+
+- **Some folders never go in.** [One file](memory-exclude.txt) lists them. Without it, the indexer and the server refuse to run.
+- **Deletes are capped.** If more than five notes or 10% of the index vanish at once, whichever is larger, it says so and deletes nothing.
+- **Readers can't write.** They sign in to the database with a read-only role.
+- **Two searches at once.** Meaning and keywords count together, and recent notes get a small push. If the model is off, it still finds by keyword.
+- **Three tools for any AI app:** search, read a document, and stats. They're served over MCP, the standard plug for this.
 
 ## Try it in a minute
 
@@ -24,7 +33,7 @@ python3 tests/run_offline.py
 python3 show_passages.py sample_corpus/notes/decisions.md
 ```
 
-`run_offline.py` runs 42 tests, with the network blocked before any project code loads. `show_passages.py` cuts one note into passages the way the indexer does. Here are two of them:
+The third line runs the 42 tests, with the network blocked before any project code loads. The last one cuts a note into passages the way the indexer does. Here are two of them:
 
 ```text
 [2026-06-01 Early backup arrangement > Retention]
@@ -38,33 +47,13 @@ Seven days or fourteen? Only the headings say which one is current, so every pas
 
 To search for real you also need Docker and a local model through Ollama. The [setup guide](SETUP.md) has every step.
 
-## What it does
+## What hasn't been tested
 
-- **Two searches at once.** Meaning and keywords count together, and recent notes get a small push. If the model is off, the server falls back to keywords.
-- **Three tools for any AI client:** search, read a document, and stats. They're served over MCP, the standard plug for this.
-- **Readers can't write.** They sign in to the database with a read-only role.
-- **Some folders never go in.** [One file](memory-exclude.txt) lists them. Without it, the indexer and the server refuse to run.
-- **Deletes are capped.** If more than five notes or 10% of the index vanish at once, whichever is larger, it reports that and deletes nothing.
+This copy has never run with a real model or from a real AI app. The rest of the chain ran once, on December 22, 2026: the indexer, a real Postgres and the server with a test client, with a [stand-in](tests/stand_in_model.py) for the model. It left out the note it should, and found the right passage for all three sample questions. The [setup guide](SETUP.md#what-has-been-checked) lists what's still open.
 
 ## How it was made
 
-<table>
-<tr><th align="left">I set</th><td>What goes in, what never does, and who can't write</td></tr>
-<tr><th align="left">Agents wrote</th><td>The indexer, the search and the server: about 1,400 lines of Python. Only the server needs a package installed</td></tr>
-<tr><th align="left">Checked by</th><td>42 tests that need no database. All pass, run again 2026-12-22</td></tr>
-</table>
-
-## What went wrong
-
-**For four nights in October the index never finished.** In the private original, the model app was pointed at a folder it refused to open. Correcting one setting fixed it.
-
-## What hasn't been tested
-
-This public copy has never run with a real model or from a real AI app. On 2026-12-22 the rest of the chain ran once: the indexer, a real Postgres and the server with a test client, with a [stand-in](tests/stand_in_model.py) for the model. It left out the note it should, and found the right passage for all three sample questions. The [setup guide](SETUP.md#what-has-been-checked) lists what's still open.
-
-## About this copy
-
-My addresses and folders became settings you fill in. The notes are fictional. One test for a private piece was left out. Refusing to run without the list of folders to leave out was added here.
+About 1,400 lines of Python. Only the server needs a package installed.
 
 <details>
 <summary><b>What's in each file</b></summary>
@@ -85,3 +74,11 @@ My addresses and folders became settings you fill in. The notes are fictional. O
 Settings and service notes are in [DEPLOY.md](DEPLOY.md), history in [CHANGELOG.md](CHANGELOG.md). [MIT license](LICENSE).
 
 </details>
+
+## What went wrong
+
+For four nights in October the index never finished. The model app was pointed at a folder it refused to open. Correcting one setting fixed it. That was in my private original.
+
+## About this copy
+
+My addresses and folders became settings you fill in, and the notes are made up. One test for a private piece was left out. Refusing to run without the list of folders to leave out was added here.
