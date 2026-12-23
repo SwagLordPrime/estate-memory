@@ -52,7 +52,7 @@ To search for real you also need Docker and a local model through Ollama. The [s
 
 ## What hasn't been tested
 
-This copy has never run with a real model or from a real AI app. The rest of the chain last ran on December 23, 2026: the indexer, a real Postgres and the server with a test client, with a [stand-in](tests/stand_in_model.py) for the model. It left out the note it should, and the right passage came first for all three sample questions: “Did we settle on a printer?”, “Where's the spare key?” and “How long do backups stay?” The [setup guide](SETUP.md#what-has-been-checked) lists what's still open.
+This copy has never run with a real model or from a real AI app. The rest of the chain last ran on December 23, 2026: the indexer, a real Postgres and the server with a test client, with a [stand-in](tests/stand_in_model.py) for the model. It left out the note it should, and the right passage came first for all three sample questions: “Do we need a printer?”, “Where's the spare key?” and “How long do backups stay?” The [setup guide](SETUP.md#what-has-been-checked) lists what's still open.
 
 ## How it was made
 
