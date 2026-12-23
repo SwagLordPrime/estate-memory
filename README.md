@@ -1,8 +1,8 @@
 <p align="center"><picture><source media="(max-width: 600px)" srcset="docs/banner-phone.png"><img src="docs/banner.png" width="100%" alt="ESTATE MEMORY. Did we settle on a printer? In a wall of drawers one has come out, and the card standing in it says: NO. March 3. The name on the drawer is the file it came from, decisions.md. Two more questions wait on keys: Spare key, and Backups."></picture></p>
 
-**One searchable memory for my AI tools.**
+**One memory for all my AI tools. It names the file it read.**
 
-Every new chat started cold, so settled questions got argued again. So I built one place my AI tools can ask. They get the passage with the file it came from. I set what goes in, what never does, and who can't write. AI agents wrote the code. This is a copy you can run, with made-up notes in it.
+Every new chat forgot what we decided. So I built one place all my AI tools can ask. They get the passage with the file it came from. I set what goes in, what never does, and who can't change it. AI agents wrote the code. This is a copy you can run, with made-up notes in it.
 
 [Try it in a minute](#try-it-in-a-minute) · [Setup guide](SETUP.md) · [All my builds](https://swaglordprime.github.io)
 
@@ -12,13 +12,13 @@ Every new chat started cold, so settled questions got argued again. So I built o
 
 ## How it works
 
-<picture><source media="(max-width: 600px)" srcset="docs/how-it-works-phone.png"><img src="docs/how-it-works.png" width="100%" alt="How it works. Notes: Plain Markdown files. Some folders never go in. Passages: Short. Each keeps its headings. Numbers: Made by an open model. Postgres: Finds by meaning and by word. One run can only delete so much. AI tool: Gets it with its file. Readers can't write. The three rules in red are mine: some folders never go in, one run can only delete so much, readers can't write."></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/how-it-works-phone.png"><img src="docs/how-it-works.png" width="100%" alt="How it works. Notes: Plain Markdown files. Some folders never go in. Passages: Short. Each keeps its headings. Numbers: Made by an open model. Postgres: Finds by meaning and by word. One run can only delete so much. AI tool: Gets it with its file. Can't change the notes. The three rules in red are mine: some folders never go in, one run can only delete so much, the AI tool can't change the notes."></picture>
 
 The words in red are my rules.
 
 - **Some folders never go in.** [One file](memory-exclude.txt) lists them. Without it, the indexer and the server refuse to run.
 - **Deletes are capped.** If more than five notes or 10% of the index vanish at once, whichever is larger, it says so and deletes nothing.
-- **Readers can't write.** They sign in to the database with a read-only role.
+- **AI tools can read it, not change it.** They sign in to the database with a read-only role.
 - **Two searches at once.** Meaning and keywords count together, and recent notes get a small push. If the model is off, it still finds by keyword.
 - **Three tools for any AI app:** search, read a document, and stats. They're served over MCP, the standard plug for this.
 
@@ -80,7 +80,7 @@ Settings and service notes are in [DEPLOY.md](DEPLOY.md), history in [CHANGELOG.
 
 ## What went wrong
 
-For four nights in October the index never finished. The model app was pointed at a folder it refused to open. Correcting one setting fixed it. That was in my private original.
+For four nights in October it never finished reading my notes. One setting pointed at a folder it couldn't open. Fixed. That was in my private original.
 
 ## About this copy
 
