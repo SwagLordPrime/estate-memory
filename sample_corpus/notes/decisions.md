@@ -5,17 +5,22 @@ tags: [sample, decisions]
 ---
 # Workshop decisions
 
-Fictional decisions demonstrate inherited heading dates.
+Made-up decisions. Each heading starts with a date, and everything under it inherits that date.
+
+## 2026-03-03 Label printer
+### Decision
+
+No. We settled it: no label printer. The paper labels stay.
 
 ## 2026-06-01 Early backup arrangement
 ### Retention
 
-The workshop keeps a backup for seven days before rotation.
+Backups stay for 7 days. Then they are gone.
 
 ## 2026-09-01 Updated backup arrangement
 ### Retention
 
-The workshop keeps a backup for fourteen days before rotation.
+Backups stay for 14 days. Then they are gone.
 
 ### Recovery exercise
 #### Result

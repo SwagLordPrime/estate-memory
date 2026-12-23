@@ -2,28 +2,27 @@
   {
     "id": "F01",
     "kind": "fact",
-    "question": "How long does the workshop retain catalog backups?",
-    "expected_quote": "The workshop keeps a backup for fourteen days before rotation.",
+    "question": "Did we settle on a printer?",
+    "expected_quote": "No. We settled it: no label printer.",
     "expected_paths": [
-      "runbooks/backups.md",
       "notes/decisions.md"
     ]
   },
   {
     "id": "F02",
     "kind": "fact",
-    "question": "Who owns the equipment catalog?",
-    "expected_quote": "The fictional catalog owner is the workshop coordinator.",
+    "question": "Where's the spare key?",
+    "expected_quote": "The spare key hangs on hook 3 in the tool room.",
     "expected_paths": [
-      "services/catalog.md"
+      "notes/keys.md"
     ]
   },
   {
     "id": "S01",
     "kind": "superseded",
-    "question": "What is the current backup retention policy?",
-    "expected_quote": "The workshop keeps a backup for fourteen days before rotation.",
-    "stale_quote": "The workshop keeps a backup for seven days before rotation.",
+    "question": "How long do backups stay?",
+    "expected_quote": "Backups stay for 14 days.",
+    "stale_quote": "Backups stay for 7 days.",
     "expected_paths": [
       "runbooks/backups.md",
       "notes/decisions.md"

@@ -1,14 +1,14 @@
 ---
-title: Catalog backups
+title: Backups
 updated: 2026-09-02
 tags: [sample, runbook]
 ---
-# Catalog backups
+# Backups
 
 ## Daily routine
-### Retention policy
+### How long they stay
 
-The workshop keeps a backup for fourteen days before rotation.
+Backups stay for 14 days. Then they are gone.
 
 ### Restore check
 

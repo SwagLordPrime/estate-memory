@@ -1,14 +1,14 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/banner-phone.png"><img src="docs/banner.png" width="100%" alt="ESTATE MEMORY. A demo with three questions: How long is a backup kept? Who owns the catalog? When is the catalog checked? For the first one, a drawer lights up in a wall of drawers, and its note reads: The workshop keeps a backup for fourteen days before rotation. Under it is the file, runbooks/backups.md."></picture></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="docs/banner-phone.png"><img src="docs/banner.png" width="100%" alt="ESTATE MEMORY. Did we settle on a printer? In a wall of drawers one has come out, and the card standing in it says: NO. March 3. The name on the drawer is the file it came from, decisions.md. Two more questions wait on keys: Spare key, and Backups."></picture></p>
 
 **One searchable memory for my AI tools.**
 
-Every new chat started cold, so settled questions got argued again. Now any AI tool can ask my notes, and it gets the passage with the file it came from. I set what goes in, what never does, and who can't write. AI agents wrote the code. This is a copy you can run, with made-up notes in it.
+Every new chat started cold, so settled questions got argued again. So I built one place my AI tools can ask. They get the passage with the file it came from. I set what goes in, what never does, and who can't write. AI agents wrote the code. This is a copy you can run, with made-up notes in it.
 
 [Try it in a minute](#try-it-in-a-minute) · [Setup guide](SETUP.md) · [All my builds](https://swaglordprime.github.io)
 
 <a href="#try-it-in-a-minute"><picture><source media="(max-width: 600px)" srcset="docs/proof-phone.png"><img src="docs/proof.png" width="100%" alt="Estate Memory 42 of 42"></picture></a>
 
-42 tests, and none needs a database. All pass, re-run December 22, 2026. What they can't show: this copy has [never run with a real model](#what-hasnt-been-tested).
+42 tests, and none needs a database. All pass, re-run December 23, 2026. What they can't show: this copy has [never run with a real model](#what-hasnt-been-tested).
 
 ## How it works
 
@@ -33,23 +33,26 @@ python3 tests/run_offline.py
 python3 show_passages.py sample_corpus/notes/decisions.md
 ```
 
-The third line runs the 42 tests, with the network blocked before any project code loads. The last one cuts a note into passages the way the indexer does. Here are two of them:
+The third line runs the 42 tests, with the network blocked before any project code loads. The last one cuts a note into passages the way the indexer does. Here are three of them:
 
 ```text
+[2026-03-03 Label printer > Decision]
+No. We settled it: no label printer. The paper labels stay.
+
 [2026-06-01 Early backup arrangement > Retention]
-The workshop keeps a backup for seven days before rotation.
+Backups stay for 7 days. Then they are gone.
 
 [2026-09-01 Updated backup arrangement > Retention]
-The workshop keeps a backup for fourteen days before rotation.
+Backups stay for 14 days. Then they are gone.
 ```
 
-Seven days or fourteen? Only the headings say which one is current, so every passage carries them.
+7 days or 14? Only the headings say which one is current, so every passage carries them.
 
 To search for real you also need Docker and a local model through Ollama. The [setup guide](SETUP.md) has every step.
 
 ## What hasn't been tested
 
-This copy has never run with a real model or from a real AI app. The rest of the chain ran once, on December 22, 2026: the indexer, a real Postgres and the server with a test client, with a [stand-in](tests/stand_in_model.py) for the model. It left out the note it should, and found the right passage for all three sample questions. The [setup guide](SETUP.md#what-has-been-checked) lists what's still open.
+This copy has never run with a real model or from a real AI app. The rest of the chain last ran on December 23, 2026: the indexer, a real Postgres and the server with a test client, with a [stand-in](tests/stand_in_model.py) for the model. It left out the note it should, and the right passage came first for all three sample questions: “Did we settle on a printer?”, “Where's the spare key?” and “How long do backups stay?” The [setup guide](SETUP.md#what-has-been-checked) lists what's still open.
 
 ## How it was made
 

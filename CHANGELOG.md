@@ -1,11 +1,15 @@
 ---
 title: Component history
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [documentation, history]
 ---
 # Component history
 
 Dates and version identifiers below come from the original scripts' revision comments. They describe code history, not deployment proof or continuous operation. Each component retains its own version identifier.
+
+## December 23, 2026: sample notes with questions a person would ask
+
+The made-up notes now answer three plain questions, the same three the demo on the website asks: did we settle on a printer (no, March 3), where is the spare key (hook 3), how long do backups stay (14 days, and an older note still says 7). `notes/keys.md` took the place of `services/catalog.md`. No code changed. All 42 tests pass, with and without MCP 2.2.0. The whole chain ran again with the stand-in model, and the right file came first for each question.
 
 ## December 22, 2026: no run without the list of folders to leave out
 

@@ -4,8 +4,8 @@ The full guide: what was checked and what wasn't, a real database and model, con
 
 ## What has been checked
 
-- **Run and passed:** the 42 offline tests, with and without the MCP package (2.2.0), on 2026-12-22.
-- **Run once, on 2026-12-22:** the indexer, Postgres 16, the read-only role, the search, and the server with a test client, all with a [stand-in](tests/stand_in_model.py) for the model.
+- **Run and passed:** the 42 offline tests, with and without the MCP package (2.2.0), on 2026-12-23.
+- **Run twice, last on 2026-12-23:** the indexer, Postgres 16, the read-only role, the search, and the server with a test client, all with a [stand-in](tests/stand_in_model.py) for the model.
 - **Never run for this copy:** a real model, a real AI app, Docker, the Linux service files.
 - **Worth knowing:** the model must return 4,096 numbers per passage. The indexer checks every one.
 
@@ -61,14 +61,14 @@ docker compose exec -T db pg_isready -U memory -d memory
 MEMORY_DB_USER=memory python memory_indexer.py --full
 docker compose exec -T db psql -U memory -d memory -v ON_ERROR_STOP=1 < sql/memory_ro.sql
 docker compose exec -T db psql -U memory_ro -d memory -v ON_ERROR_STOP=1 < sql/memory_ro_check.sql
-python ask.py "How long does the workshop retain catalog backups?"
+python ask.py "How long do backups stay?"
 python memory_index_check.py
 python recall_check.py
 ```
 
-**What you should see** (seen once, without Docker and with the stand-in model): the database becomes ready; indexing reports **four** allowed documents from **five** fictional files; the excluded note is absent. The role-creation script is a one-time step. The role check must show a count, then a permission-denied error with a nonzero exit. A successful DELETE means the role check failed, even if it matched no rows.
+**What you should see** (seen twice, without Docker and with the stand-in model): the database becomes ready; indexing reports **four** allowed documents from **five** fictional files; the excluded note is absent. The role-creation script is a one-time step. The role check must show a count, then a permission-denied error with a nonzero exit. A successful DELETE means the role check failed, even if it matched no rows.
 
-Search should return passages with source paths and breadcrumbs. Inspect the retention passage in runbooks/backups.md. The recall fixture contains **three** fictional questions; it is a demonstration, not an accuracy benchmark. The two diagnostic scripts print results for a human and do not reliably signal a bad result through their exit code. Inspect the report itself.
+Search should return passages with source paths and breadcrumbs. The first one should come from `runbooks/backups.md` and say 14 days. An older note says 7, and it has to stand below. The recall check asks **three** made-up questions: this one, “Did we settle on a printer?” and “Where's the spare key?” It is a demonstration, not an accuracy benchmark. The two diagnostic scripts print results for a human and do not reliably signal a bad result through their exit code. Inspect the report itself.
 
 Connection refusal, a vector-size mismatch, an unfinished run marker, a missing expected source, or successful restricted writes mean something is wrong.
 
