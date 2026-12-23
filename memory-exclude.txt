@@ -1,0 +1,9 @@
+# Folders and files that never go in. Without this list the indexer and the server refuse to run.
+# A folder ends in a slash. To leave nothing out, say so: one line that reads NOTHING.
+# excluded/ holds the fifth sample note, to show that it stays out.
+excluded/
+_Private/
+secrets/
+*.env
+*.key
+*.pem

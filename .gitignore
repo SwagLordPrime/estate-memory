@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.build-*/
+.env
+.env.*
+!.env.example
+indexer_run.json
+indexer_run.json.tmp
+*.log

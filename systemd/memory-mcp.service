@@ -1,0 +1,18 @@
+[Unit]
+Description=Estate Memory reader example
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=memory-service
+WorkingDirectory=/opt/estate-memory
+EnvironmentFile=/etc/estate-memory/settings
+Environment=MEMORY_DB_USER=memory_ro
+Environment=MEMORY_MCP_HOST=127.0.0.1
+ExecStart=/opt/estate-memory/.venv/bin/python /opt/estate-memory/memory_mcp.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

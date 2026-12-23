@@ -1,0 +1,12 @@
+[Unit]
+Description=Estate Memory indexing example
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=memory-service
+WorkingDirectory=/opt/estate-memory
+EnvironmentFile=/etc/estate-memory/settings
+Environment=MEMORY_DB_USER=memory
+ExecStart=/opt/estate-memory/.venv/bin/python /opt/estate-memory/memory_indexer.py

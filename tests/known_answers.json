@@ -1,0 +1,32 @@
+[
+  {
+    "id": "F01",
+    "kind": "fact",
+    "question": "How long does the workshop retain catalog backups?",
+    "expected_quote": "The workshop keeps a backup for fourteen days before rotation.",
+    "expected_paths": [
+      "runbooks/backups.md",
+      "notes/decisions.md"
+    ]
+  },
+  {
+    "id": "F02",
+    "kind": "fact",
+    "question": "Who owns the equipment catalog?",
+    "expected_quote": "The fictional catalog owner is the workshop coordinator.",
+    "expected_paths": [
+      "services/catalog.md"
+    ]
+  },
+  {
+    "id": "S01",
+    "kind": "superseded",
+    "question": "What is the current backup retention policy?",
+    "expected_quote": "The workshop keeps a backup for fourteen days before rotation.",
+    "stale_quote": "The workshop keeps a backup for seven days before rotation.",
+    "expected_paths": [
+      "runbooks/backups.md",
+      "notes/decisions.md"
+    ]
+  }
+]
