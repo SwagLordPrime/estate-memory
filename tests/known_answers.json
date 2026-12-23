@@ -2,7 +2,7 @@
   {
     "id": "F01",
     "kind": "fact",
-    "question": "Did we settle on a printer?",
+    "question": "Do we need a printer?",
     "expected_quote": "No. We settled it: no label printer.",
     "expected_paths": [
       "notes/decisions.md"

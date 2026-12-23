@@ -68,7 +68,7 @@ python recall_check.py
 
 **What you should see** (seen twice, without Docker and with the stand-in model): the database becomes ready; indexing reports **four** allowed documents from **five** fictional files; the excluded note is absent. The role-creation script is a one-time step. The role check must show a count, then a permission-denied error with a nonzero exit. A successful DELETE means the role check failed, even if it matched no rows.
 
-Search should return passages with source paths and breadcrumbs. The first one should come from `runbooks/backups.md` and say 14 days. An older note says 7, and it has to stand below. The recall check asks **three** made-up questions: this one, “Did we settle on a printer?” and “Where's the spare key?” It is a demonstration, not an accuracy benchmark. The two diagnostic scripts print results for a human and do not reliably signal a bad result through their exit code. Inspect the report itself.
+Search should return passages with source paths and breadcrumbs. The first one should come from `runbooks/backups.md` and say 14 days. An older note says 7, and it has to stand below. The recall check asks **three** made-up questions: this one, “Do we need a printer?” and “Where's the spare key?” It is a demonstration, not an accuracy benchmark. The two diagnostic scripts print results for a human and do not reliably signal a bad result through their exit code. Inspect the report itself.
 
 Connection refusal, a vector-size mismatch, an unfinished run marker, a missing expected source, or successful restricted writes mean something is wrong.
 
